@@ -5,7 +5,8 @@ import { existsSync, readdirSync } from 'node:fs'
 import { basename, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import * as p from '@clack/prompts'
-import { locales, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
+import { locales, paletteInfo, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
+import { bold, dim, farewell, greeting, paint, say, swatch, tint } from './ui.js'
 
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
@@ -52,7 +53,8 @@ const cancelled = (v) => {
 async function main() {
   const pm = detectPm()
   const yes = !!args.yes
-  p.intro(' m3ui-vue · Material 3 for Vue ')
+  await say(paletteInfo.purple.seed, 'Hi, I\'m Mo from m3ui-vue', greeting())
+  p.intro(`${bold('m3ui-vue')} ${dim('· Material 3 for Vue')}`)
 
   let dir = positionals[0]
   if (!dir) {
@@ -99,7 +101,7 @@ async function main() {
             message: 'Palette (switchable at runtime; any color works too)',
             initialValue: 'purple',
             maxItems: 10,
-            options: palettes.map((id) => ({ value: id, label: id })),
+            options: palettes.map((id) => ({ value: id, label: `${swatch(paletteInfo[id].seed)} ${paletteInfo[id].label}` })),
           }),
         ))
   if (!palettes.includes(palette)) {
@@ -144,8 +146,10 @@ async function main() {
   const run = pm === 'npm' ? 'npm run' : pm
   const steps = [`cd ${relative(process.cwd(), target) || '.'}`, ...(install ? [] : [`${pm} install`]), `${run} dev`]
   if (template === 'tauri') steps.unshift('# Tauri needs Rust: https://tauri.app/start/prerequisites/')
-  p.note(steps.join('\n'), 'Next')
-  p.outro(template === 'plugin' ? 'Plugin guide: https://m3ui.dev/getting-started/plugins' : 'Docs: https://m3ui.dev')
+  const accent = tint(paletteInfo[palette].seed, 0.3)
+  p.note(steps.map((l) => (l.startsWith('#') ? dim(l) : paint(accent, l))).join('\n'), 'Next')
+  p.outro(template === 'plugin' ? `Plugin guide: ${paint(accent, 'https://m3ui.dev/getting-started/plugins')}` : `Docs: ${paint(accent, 'https://m3ui.dev')}`)
+  await say(paletteInfo[palette].seed, toTitle(name), farewell[locale] ?? farewell.en)
 }
 
 main().catch((e) => {

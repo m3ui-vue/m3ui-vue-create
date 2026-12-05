@@ -29,13 +29,51 @@ export const locales = {
   ar: { label: 'العربية (right to left)', exportName: 'arLocale' },
 }
 
-/** The library's palettes (useColorPalette().palettes), purple being the default */
-export const palettes = [
-  'purple', 'indigo', 'navy', 'blue', 'cyan', 'teal', 'green', 'lime', 'olive', 'amber', 'sand', 'orange',
-  'deep-orange', 'brown', 'red', 'coral', 'crimson', 'pink', 'violet', 'slate', 'graphite', 'charcoal', 'steel',
-  'ash', 'iron', 'fog', 'pewter', 'smoke', 'stone', 'zinc', 'monochrome', 'rust', 'gold', 'emerald', 'turquoise',
-  'cobalt', 'sapphire', 'amethyst', 'magenta', 'mauve',
-]
+/** The library's palettes (useColorPalette().palettes): id → label and seed. Purple is the default */
+export const paletteInfo = {
+  'purple': { label: 'Purple', seed: '#6750A4' },
+  'indigo': { label: 'Indigo', seed: '#4355B9' },
+  'navy': { label: 'Navy', seed: '#354BA0' },
+  'blue': { label: 'Blue', seed: '#005AC1' },
+  'cyan': { label: 'Cyan', seed: '#006874' },
+  'teal': { label: 'Teal', seed: '#006B5F' },
+  'green': { label: 'Green', seed: '#386A20' },
+  'lime': { label: 'Lime', seed: '#4C6706' },
+  'olive': { label: 'Olive', seed: '#636118' },
+  'amber': { label: 'Amber', seed: '#785900' },
+  'sand': { label: 'Sand', seed: '#715C2E' },
+  'orange': { label: 'Orange', seed: '#8B5000' },
+  'deep-orange': { label: 'Deep Orange', seed: '#96480A' },
+  'brown': { label: 'Brown', seed: '#6E4C32' },
+  'red': { label: 'Red', seed: '#B82000' },
+  'coral': { label: 'Coral', seed: '#A03530' },
+  'crimson': { label: 'Crimson', seed: '#9C4068' },
+  'pink': { label: 'Pink', seed: '#9C4057' },
+  'violet': { label: 'Violet', seed: '#7C39A4' },
+  'slate': { label: 'Slate', seed: '#4A6269' },
+  'graphite': { label: 'Graphite', seed: '#5C5C5C' },
+  'charcoal': { label: 'Charcoal', seed: '#3C3C3C' },
+  'steel': { label: 'Steel', seed: '#5A6A72' },
+  'ash': { label: 'Ash', seed: '#6B6560' },
+  'iron': { label: 'Iron', seed: '#505864' },
+  'fog': { label: 'Fog', seed: '#625E6E' },
+  'pewter': { label: 'Pewter', seed: '#5A6360' },
+  'smoke': { label: 'Smoke', seed: '#4D5C66' },
+  'stone': { label: 'Stone', seed: '#68635A' },
+  'zinc': { label: 'Zinc', seed: '#585B5E' },
+  'monochrome': { label: 'Monochrome', seed: '#000000' },
+  'rust': { label: 'Rust', seed: '#9C441E' },
+  'gold': { label: 'Gold', seed: '#715C00' },
+  'emerald': { label: 'Emerald', seed: '#006D39' },
+  'turquoise': { label: 'Turquoise', seed: '#006A68' },
+  'cobalt': { label: 'Cobalt', seed: '#006684' },
+  'sapphire': { label: 'Sapphire', seed: '#006399' },
+  'amethyst': { label: 'Amethyst', seed: '#5953AC' },
+  'magenta': { label: 'Magenta', seed: '#8D3F92' },
+  'mauve': { label: 'Mauve', seed: '#914277' },
+}
+
+export const palettes = Object.keys(paletteInfo)
 
 /** A valid npm package name from what the user typed */
 export function toPackageName(input) {
