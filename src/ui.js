@@ -29,10 +29,10 @@ const BIG = 26 // pixels across (= columns); rows of text are two pixels tall
 const SMALL = 12
 
 /**
- * Mo's pixels: `phase` turns the scallops, `blink` closes the eyes, `smile` curves the mouth.
+ * Mo's pixels: `phase` turns the scallops, `open` how open the eyes are (1 open, 0 shut), `smile` curves the mouth.
  * Returns a function (x, y) → 'body' | 'face' | null, for a `size`×`size` grid.
  */
-export function moPixels(size, phase, { blink = false, smile = true } = {}) {
+export function moPixels(size, phase, { open = 1, smile = true } = {}) {
   const k = size / 18 // the face is drawn on an 18px grid
   const small = size < 16 // features a pixel thick would vanish: draw them bolder
   return (x, y) => {
@@ -43,7 +43,11 @@ export function moPixels(size, phase, { blink = false, smile = true } = {}) {
     // Cookie9Sided-like outline: a circle with nine soft scallops
     if (r > 8 + (small ? 0.6 : 0.75) * Math.cos(9 * a + phase)) return null
     const ew = small ? 1.6 : 1.1
-    const eye = (ex) => Math.abs(dx - ex) < ew && (blink ? Math.abs(dy + 1.2) < (small ? 0.9 : 0.6) : dy > -3.4 && dy < -0.2)
+    // The lid comes down to the eye's lower edge: shut, a line a pixel thick is left
+    const bottom = -0.2
+    const shut = small ? 1.4 : 0.75
+    const top = bottom - (shut + (3.2 - shut) * open)
+    const eye = (ex) => Math.abs(dx - ex) < ew && dy > top && dy < bottom
     if (eye(-2.8) || eye(2.8)) return 'face'
     const curve = 1.4 - 0.12 * dx * dx
     if (smile && Math.abs(dx) < 3 && dy > curve + 1.2 && dy < curve + (small ? 3.2 : 2.3)) return 'face'
@@ -95,12 +99,23 @@ export async function react(color, message) {
     draw(render(phase, chars.slice(0, Math.round((i / steps) * chars.length)).join('')), i === 0)
     await sleep(22)
   }
-  for (const blink of [true, false]) {
-    await sleep(blink ? 450 : 220)
-    draw(render(phase, message, { blink }), false)
-  }
+  await blinkOnce((open) => draw(render(phase, message, { open }), false))
   out.write('\n')
   showCursor()
+}
+
+/** A whole blink: a pause, the lid closing over a few frames, a short hold shut, and opening again */
+async function blinkOnce(draw) {
+  await sleep(380)
+  for (const open of [0.55, 0.15, 0]) {
+    draw(open)
+    await sleep(45)
+  }
+  await sleep(140)
+  for (const open of [0.35, 0.75, 1]) {
+    draw(open)
+    await sleep(55)
+  }
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -140,10 +155,7 @@ export async function say(color, title, message) {
     draw(render(phase, chars.slice(0, n).join(''), { smile: true }), i === 0)
     await sleep(28)
   }
-  for (const blink of [true, false]) {
-    await sleep(blink ? 450 : 220)
-    draw(render(phase, message, { blink }), false)
-  }
+  await blinkOnce((open) => draw(render(phase, message, { open }), false))
   out.write('\n\n')
   showCursor()
 }
