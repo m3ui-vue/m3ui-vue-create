@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "electron-vite dev",
     "build": "vue-tsc --noEmit && electron-vite build",
-    "start": "electron-vite preview"
+    "start": "electron-vite preview",
+    "postinstall": "install-electron"
   },
   "dependencies": {
     "@fontsource/roboto": "__V_FONTSOURCE__",

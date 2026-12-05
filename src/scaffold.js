@@ -171,7 +171,8 @@ export function scaffold(options) {
   if (o.pm === 'pnpm') {
     // pnpm runs dependencies' install scripts only when allowed; and our packages are often fresh off npm,
     // inside pnpm's release-age window
-    const builds = ['esbuild', ...(o.template === 'electron' ? ['electron'] : []), ...(o.template === 'nuxt' ? ['@parcel/watcher', 'vue-demi'] : [])]
+    // (Electron's binary comes from the template's own postinstall, `install-electron`: it has no install script since 45)
+    const builds = ['esbuild', ...(o.template === 'nuxt' ? ['@parcel/watcher', 'vue-demi'] : [])]
     writeFileSync(
       join(o.dir, 'pnpm-workspace.yaml'),
       `allowBuilds:\n${builds.map((b) => `  '${b}': true`).join('\n')}\n\nminimumReleaseAgeExclude:\n  - '@m3ui-vue/*'\n`,
