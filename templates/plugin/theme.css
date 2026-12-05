@@ -1,0 +1,19 @@
+/* What an app imports after m3ui-vue's theme: `@import '__APP_NAME__/theme';`
+   @source lets the app's Tailwind generate the classes the plugin's components use. */
+@source './dist';
+
+/* The plugin's color as an M3 custom color (four roles). These are defaults for the first paint and server
+   rendering: in the browser, registerColors() (through defineM3Plugin({ colors })) swaps in values harmonized with
+   the app's palette. Regenerate them for another color with customColorTokens('hello', '#rrggbb'). */
+@theme {
+  --color-hello: #0061a4;
+  --color-on-hello: #ffffff;
+  --color-hello-container: #d1e4ff;
+  --color-on-hello-container: #001d36;
+}
+.dark {
+  --color-hello: #9ecaff;
+  --color-on-hello: #003258;
+  --color-hello-container: #00497d;
+  --color-on-hello-container: #d1e4ff;
+}

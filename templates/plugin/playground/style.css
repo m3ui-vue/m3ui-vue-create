@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import 'material-symbols/outlined.css';
+@import '@m3ui-vue/m3ui-vue/theme';
+@import '@m3ui-vue/m3ui-vue/palettes';
+@import '@m3ui-vue/m3ui-vue/styles';
+/* The plugin's theme, as an app would import it (+ @source for src/ while developing) */
+@import '../theme.css';
+@source '../src';
+
+html,
+body,
+#app {
+  height: 100%;
+}

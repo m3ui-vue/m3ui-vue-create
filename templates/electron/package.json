@@ -1,0 +1,30 @@
+{
+  "name": "__APP_NAME__",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "vue-tsc --noEmit && electron-vite build",
+    "start": "electron-vite preview"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "__V_FONTSOURCE__",
+    "@m3ui-vue/electron": "__V_ELECTRON_PKG__",
+    "@m3ui-vue/m3ui-vue": "__V_LIB__",
+    "material-symbols": "__V_SYMBOLS__",
+    "vue": "__V_VUE__"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "__V_TAILWIND__",
+    "@types/node": "__V_TYPES_NODE__",
+    "@vitejs/plugin-vue": "__V_PLUGIN_VUE__",
+    "electron": "__V_ELECTRON__",
+    "electron-vite": "__V_ELECTRON_VITE__",
+    "tailwindcss": "__V_TAILWIND__",
+    "typescript": "__V_TS__",
+    "vite": "__V_VITE__",
+    "vue-tsc": "__V_VUE_TSC__"
+  }
+}

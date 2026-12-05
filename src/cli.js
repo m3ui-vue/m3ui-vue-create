@@ -1,0 +1,154 @@
+// pnpm create @m3ui-vue [dir] [--template vite|nuxt|electron|tauri|plugin] [--palette <id>] [--locale <id>]
+//   [--router] [--install] [--yes]
+import { spawnSync } from 'node:child_process'
+import { existsSync, readdirSync } from 'node:fs'
+import { basename, relative, resolve } from 'node:path'
+import { parseArgs } from 'node:util'
+import * as p from '@clack/prompts'
+import { locales, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
+
+const { values: args, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    template: { type: 'string', short: 't' },
+    palette: { type: 'string' },
+    locale: { type: 'string' },
+    router: { type: 'boolean' },
+    install: { type: 'boolean' },
+    yes: { type: 'boolean', short: 'y' },
+    help: { type: 'boolean', short: 'h' },
+  },
+})
+
+if (args.help) {
+  console.log(`Create an app (or a plugin) with m3ui-vue, Material 3 for Vue.
+
+Usage: pnpm create @m3ui-vue [dir] [options]   (npm create @m3ui-vue@latest, yarn create @m3ui-vue, bun create @m3ui-vue)
+
+  -t, --template  ${Object.keys(templates).join(' | ')}
+      --palette   ${palettes.slice(0, 8).join(', ')}… (40 in all)
+      --locale    ${Object.keys(locales).join(', ')}
+      --router    add Vue Router (vite template)
+      --install   install dependencies afterwards
+  -y, --yes       take the defaults for anything not given`)
+  process.exit(0)
+}
+
+/** The package manager this was run with (npm_config_user_agent: "pnpm/10.0.0 npm/? node/…") */
+function detectPm() {
+  const agent = process.env.npm_config_user_agent ?? ''
+  for (const pm of ['pnpm', 'yarn', 'bun']) if (agent.startsWith(pm)) return pm
+  return 'npm'
+}
+
+const cancelled = (v) => {
+  if (p.isCancel(v)) {
+    p.cancel('Cancelled')
+    process.exit(1)
+  }
+  return v
+}
+
+async function main() {
+  const pm = detectPm()
+  const yes = !!args.yes
+  p.intro(' m3ui-vue · Material 3 for Vue ')
+
+  let dir = positionals[0]
+  if (!dir) {
+    dir = yes
+      ? 'm3ui-app'
+      : cancelled(
+          await p.text({
+            message: 'Project name',
+            placeholder: 'm3ui-app',
+            defaultValue: 'm3ui-app',
+            validate: (v) => (v && !toPackageName(v) ? 'Use letters, digits and dashes' : undefined),
+          }),
+        )
+  }
+  const target = resolve(dir)
+  if (existsSync(target) && readdirSync(target).length) {
+    p.cancel(`${dir} already exists and isn't empty`)
+    process.exit(1)
+  }
+  const name = toPackageName(basename(target))
+
+  const template =
+    args.template ??
+    (yes
+      ? 'vite'
+      : cancelled(
+          await p.select({
+            message: 'What are you making?',
+            options: Object.entries(templates).map(([value, t]) => ({ value, label: t.label, hint: t.hint })),
+          }),
+        ))
+  if (!templates[template]) {
+    p.cancel(`Unknown template '${template}'`)
+    process.exit(1)
+  }
+
+  const app = template !== 'plugin'
+  const palette =
+    args.palette ??
+    (yes || !app
+      ? 'purple'
+      : cancelled(
+          await p.select({
+            message: 'Palette (switchable at runtime; any color works too)',
+            initialValue: 'purple',
+            maxItems: 10,
+            options: palettes.map((id) => ({ value: id, label: id })),
+          }),
+        ))
+  if (!palettes.includes(palette)) {
+    p.cancel(`Unknown palette '${palette}'`)
+    process.exit(1)
+  }
+
+  const locale =
+    args.locale ??
+    (yes || !app
+      ? 'en'
+      : cancelled(
+          await p.select({
+            message: 'Language of the built-in text',
+            initialValue: 'en',
+            maxItems: 10,
+            options: Object.entries(locales).map(([value, l]) => ({ value, label: l.label })),
+          }),
+        ))
+  if (!locales[locale]) {
+    p.cancel(`Unknown locale '${locale}'`)
+    process.exit(1)
+  }
+
+  const router =
+    template === 'vite' && (args.router ?? (yes ? false : cancelled(await p.confirm({ message: 'Add Vue Router?', initialValue: false }))))
+
+  const install = args.install ?? (yes ? false : cancelled(await p.confirm({ message: `Install dependencies with ${pm}?`, initialValue: true })))
+
+  const s = p.spinner()
+  s.start('Creating the project')
+  scaffold({ dir: target, name, title: toTitle(name), template, palette, locale, router, pm })
+  s.stop(`Created ${relative(process.cwd(), target) || '.'}`)
+
+  if (install) {
+    s.start(`Installing with ${pm}`)
+    const r = spawnSync(pm, ['install'], { cwd: target, stdio: 'ignore', shell: process.platform === 'win32' })
+    if (r.status === 0) s.stop('Installed')
+    else s.stop(`${pm} install failed: run it yourself`, 1)
+  }
+
+  const run = pm === 'npm' ? 'npm run' : pm
+  const steps = [`cd ${relative(process.cwd(), target) || '.'}`, ...(install ? [] : [`${pm} install`]), `${run} dev`]
+  if (template === 'tauri') steps.unshift('# Tauri needs Rust: https://tauri.app/start/prerequisites/')
+  p.note(steps.join('\n'), 'Next')
+  p.outro(template === 'plugin' ? 'Plugin guide: https://m3ui.dev/getting-started/plugins' : 'Docs: https://m3ui.dev')
+}
+
+main().catch((e) => {
+  p.cancel(e instanceof Error ? e.message : String(e))
+  process.exit(1)
+})

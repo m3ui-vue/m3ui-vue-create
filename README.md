@@ -1,0 +1,33 @@
+# @m3ui-vue/create
+
+Start an app with [m3ui-vue](https://m3ui.dev) (Material 3 for Vue 3 + Tailwind CSS v4), or a plugin for it.
+
+```sh
+pnpm create @m3ui-vue
+# or: npm create @m3ui-vue@latest · yarn create @m3ui-vue · bun create @m3ui-vue
+```
+
+It asks for a name, a template, a palette, the language of the built-in text and (for Vue + Vite) Vue Router, then installs the dependencies if you want.
+
+| Template | What you get |
+|---|---|
+| `vite` | Vue 3 + Vite + TypeScript, optional Vue Router |
+| `nuxt` | Nuxt with [`@m3ui-vue/nuxt`](https://m3ui.dev/getting-started/nuxt): server rendering, auto-imports, the user's theme from the first paint |
+| `electron` | Electron + electron-vite with [`@m3ui-vue/electron`](https://m3ui.dev/integrations/electron): M3 title bar, window controls, menus |
+| `tauri` | Tauri 2 with [`@m3ui-vue/tauri`](https://m3ui.dev/integrations/tauri) (needs [Rust](https://tauri.app/start/prerequisites/)) |
+| `plugin` | A package of your own components made with the [plugin kit](https://m3ui.dev/getting-started/plugins), with a playground |
+
+Every app starts on a welcome page that shows the theme at work: palettes, any color as a seed, light and dark.
+
+## Without questions
+
+```sh
+pnpm create @m3ui-vue my-app --template vite --palette teal --locale es --router --install
+pnpm create @m3ui-vue my-app -y          # defaults: vite, purple, English
+```
+
+`--palette` takes any of the 40 palettes (`purple`, `teal`, `coral`, `sapphire`…), `--locale` one of `en es pt fr de pl ja zh ko ar` (`ar` also sets right to left).
+
+## License
+
+MIT

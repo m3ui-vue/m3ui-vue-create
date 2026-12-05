@@ -1,0 +1,25 @@
+{
+  "name": "__APP_NAME__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "__V_FONTSOURCE__",
+    "@m3ui-vue/m3ui-vue": "__V_LIB__",
+    "@m3ui-vue/nuxt": "__V_NUXT_MODULE__",
+    "material-symbols": "__V_SYMBOLS__",
+    "nuxt": "__V_NUXT__",
+    "vue": "__V_VUE__"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "__V_TAILWIND__",
+    "tailwindcss": "__V_TAILWIND__",
+    "typescript": "__V_TS__",
+    "vue-tsc": "__V_VUE_TSC__"
+  }
+}

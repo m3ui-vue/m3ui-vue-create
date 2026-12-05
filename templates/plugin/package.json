@@ -1,0 +1,44 @@
+{
+  "name": "__APP_NAME__",
+  "version": "0.1.0",
+  "description": "An m3ui-vue plugin",
+  "type": "module",
+  "keywords": ["m3ui-vue-plugin", "m3ui-vue", "material-3", "vue"],
+  "license": "MIT",
+  "files": ["dist", "theme.css"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme": "./theme.css",
+    "./styles": "./dist/style.css"
+  },
+  "m3ui": {
+    "components": ["MHelloCard"],
+    "composables": [],
+    "styles": "__APP_NAME__/styles"
+  },
+  "scripts": {
+    "dev": "vite playground",
+    "build": "vite build && vue-tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "@m3ui-vue/m3ui-vue": "__V_LIB__",
+    "vue": "__V_VUE__"
+  },
+  "devDependencies": {
+    "@fontsource/roboto": "__V_FONTSOURCE__",
+    "@m3ui-vue/m3ui-vue": "__V_LIB__",
+    "@tailwindcss/vite": "__V_TAILWIND__",
+    "@vitejs/plugin-vue": "__V_PLUGIN_VUE__",
+    "material-symbols": "__V_SYMBOLS__",
+    "tailwindcss": "__V_TAILWIND__",
+    "typescript": "__V_TS__",
+    "vite": "__V_VITE__",
+    "vue": "__V_VUE__",
+    "vue-tsc": "__V_VUE_TSC__"
+  }
+}

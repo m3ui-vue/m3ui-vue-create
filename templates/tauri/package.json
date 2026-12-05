@@ -1,0 +1,30 @@
+{
+  "name": "__APP_NAME__",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "vite": "vite",
+    "vite:build": "vue-tsc --noEmit && vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "__V_FONTSOURCE__",
+    "@m3ui-vue/m3ui-vue": "__V_LIB__",
+    "@m3ui-vue/tauri": "__V_TAURI_PKG__",
+    "@tauri-apps/api": "__V_TAURI_API__",
+    "material-symbols": "__V_SYMBOLS__",
+    "vue": "__V_VUE__"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "__V_TAILWIND__",
+    "@tauri-apps/cli": "__V_TAURI_CLI__",
+    "@vitejs/plugin-vue": "__V_PLUGIN_VUE__",
+    "tailwindcss": "__V_TAILWIND__",
+    "typescript": "__V_TS__",
+    "vite": "__V_VITE__",
+    "vue-tsc": "__V_VUE_TSC__"
+  }
+}

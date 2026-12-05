@@ -1,0 +1,23 @@
+// Versions the templates install (caret ranges). Bump them when releasing a new @m3ui-vue/create.
+export const versions = {
+  __V_LIB__: '^1.14.0',
+  __V_NUXT_MODULE__: '^0.10.0',
+  __V_ELECTRON_PKG__: '^0.3.0',
+  __V_TAURI_PKG__: '^0.1.0',
+  __V_TAURI_CRATE__: '0.1',
+  __V_VUE__: '^3.5.46',
+  __V_ROUTER__: '^5.6.1',
+  __V_NUXT__: '^4.7.1',
+  __V_VITE__: '^8.3.8',
+  __V_PLUGIN_VUE__: '^6.1.1',
+  __V_TAILWIND__: '^4.3.5',
+  __V_TS__: '~6.0.3',
+  __V_VUE_TSC__: '^3.4.0',
+  __V_SYMBOLS__: '^0.50.0',
+  __V_FONTSOURCE__: '^5.3.0',
+  __V_ELECTRON__: '^45.6.1',
+  __V_ELECTRON_VITE__: '^6.0.0',
+  __V_TYPES_NODE__: '^24.0.0',
+  __V_TAURI_API__: '^2.13.0',
+  __V_TAURI_CLI__: '^2.13.0',
+}
