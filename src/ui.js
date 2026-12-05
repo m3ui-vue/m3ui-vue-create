@@ -103,18 +103,20 @@ export async function react(color, message) {
   showCursor()
 }
 
-/** A whole blink: a pause, then the lid eases down until the eye is gone, holds a moment, and eases back up */
+/**
+ * A whole blink, sprite style: a pause, then the lid steps down in a few held frames until the eye is gone,
+ * stays shut a moment, and steps back up (stepped on purpose: Mo is pixel art)
+ */
 async function blinkOnce(draw) {
-  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
   await sleep(380)
-  for (let i = 1; i <= 8; i++) {
-    draw(1 - ease(i / 8))
-    await sleep(16)
+  for (const open of [0.6, 0.25, 0]) {
+    draw(open)
+    await sleep(85)
   }
-  await sleep(110)
-  for (let i = 1; i <= 10; i++) {
-    draw(ease(i / 10))
-    await sleep(18)
+  await sleep(170)
+  for (const open of [0.25, 0.6, 1]) {
+    draw(open)
+    await sleep(95)
   }
 }
 
