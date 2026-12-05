@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+- Bambo has more to say: new greetings, a few lines for each template, palette and package manager, and three goodbyes in every language, picked at random
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

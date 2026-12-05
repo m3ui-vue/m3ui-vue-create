@@ -6,7 +6,7 @@ import { basename, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import * as p from '@clack/prompts'
 import { locales, paletteInfo, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
-import { bold, dim, farewell, greeting, paint, react, reactions, say, swatch, tint } from './ui.js'
+import { bold, dim, goodbye, greeting, localeReaction, paint, react, reactions, say, swatch, tint } from './ui.js'
 
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
@@ -97,7 +97,7 @@ async function main() {
     p.cancel(`Unknown template '${template}'`)
     process.exit(1)
   }
-  if (!args.template && !yes) await react(bambo, reactions.template[template])
+  if (!args.template && !yes) await react(bambo, reactions.template(template))
 
   const app = template !== 'plugin'
   const palette =
@@ -135,7 +135,7 @@ async function main() {
     p.cancel(`Unknown locale '${locale}'`)
     process.exit(1)
   }
-  if (!args.locale && !yes && app) await react(bambo, reactions.locale[locale])
+  if (!args.locale && !yes && app) await react(bambo, localeReaction(locale))
 
   const router =
     template === 'vite' && (args.router ?? (yes ? false : cancelled(await p.confirm({ message: 'Add Vue Router?', initialValue: false }))))
@@ -156,7 +156,7 @@ async function main() {
     p.cancel(`Unknown package manager '${pm}' (${PMS.join(', ')})`)
     process.exit(1)
   }
-  if (!args.pm && !yes) await react(bambo, reactions.pm[pm])
+  if (!args.pm && !yes) await react(bambo, reactions.pm(pm))
 
   const install = args.install ?? (yes ? false : cancelled(await p.confirm({ message: `Install dependencies with ${pm}?`, initialValue: true })))
 
@@ -178,7 +178,7 @@ async function main() {
   const accent = tint(paletteInfo[palette].seed, 0.3)
   p.note(steps.map((l) => (l.startsWith('#') ? dim(l) : paint(accent, l))).join('\n'), 'Next')
   p.outro(template === 'plugin' ? `Plugin guide: ${paint(accent, 'https://m3ui.dev/getting-started/plugins')}` : `Docs: ${paint(accent, 'https://m3ui.dev')}`)
-  await say(paletteInfo[palette].seed, toTitle(name), farewell[locale] ?? farewell.en)
+  await say(paletteInfo[palette].seed, toTitle(name), goodbye(locale))
 }
 
 main().catch((e) => {

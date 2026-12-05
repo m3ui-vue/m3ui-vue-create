@@ -1,6 +1,6 @@
 {
   "name": "@m3ui-vue/create",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create a Vue, Nuxt, Electron or Tauri app with m3ui-vue (Material 3), or an m3ui-vue plugin",
   "type": "module",
   "license": "MIT",
