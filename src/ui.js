@@ -43,10 +43,9 @@ export function moPixels(size, phase, { open = 1, smile = true } = {}) {
     // Cookie9Sided-like outline: a circle with nine soft scallops
     if (r > 8 + (small ? 0.6 : 0.75) * Math.cos(9 * a + phase)) return null
     const ew = small ? 1.6 : 1.1
-    // The lid comes down to the eye's lower edge: shut, a line a pixel thick is left
+    // The lid comes down to the eye's lower edge: shut, nothing of the eye is left
     const bottom = -0.2
-    const shut = small ? 1.4 : 0.75
-    const top = bottom - (shut + (3.2 - shut) * open)
+    const top = bottom - 3.2 * open
     const eye = (ex) => Math.abs(dx - ex) < ew && dy > top && dy < bottom
     if (eye(-2.8) || eye(2.8)) return 'face'
     const curve = 1.4 - 0.12 * dx * dx
@@ -104,17 +103,18 @@ export async function react(color, message) {
   showCursor()
 }
 
-/** A whole blink: a pause, the lid closing over a few frames, a short hold shut, and opening again */
+/** A whole blink: a pause, then the lid eases down until the eye is gone, holds a moment, and eases back up */
 async function blinkOnce(draw) {
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
   await sleep(380)
-  for (const open of [0.55, 0.15, 0]) {
-    draw(open)
-    await sleep(45)
+  for (let i = 1; i <= 8; i++) {
+    draw(1 - ease(i / 8))
+    await sleep(16)
   }
-  await sleep(140)
-  for (const open of [0.35, 0.75, 1]) {
-    draw(open)
-    await sleep(55)
+  await sleep(110)
+  for (let i = 1; i <= 10; i++) {
+    draw(ease(i / 10))
+    await sleep(18)
   }
 }
 
