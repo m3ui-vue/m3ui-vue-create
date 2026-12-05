@@ -6,7 +6,7 @@ import { basename, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import * as p from '@clack/prompts'
 import { locales, paletteInfo, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
-import { bold, dim, farewell, greeting, paint, say, swatch, tint } from './ui.js'
+import { bold, dim, farewell, greeting, paint, react, reactions, say, swatch, tint } from './ui.js'
 
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
@@ -56,7 +56,9 @@ async function main() {
   await say(paletteInfo.purple.seed, 'Hi, I\'m Mo from m3ui-vue', greeting())
   p.intro(`${bold('m3ui-vue')} ${dim('· Material 3 for Vue')}`)
 
+  let mo = paletteInfo.purple.seed // Mo's color: the palette once picked
   let dir = positionals[0]
+  const askName = !dir && !yes
   if (!dir) {
     dir = yes
       ? 'm3ui-app'
@@ -75,6 +77,7 @@ async function main() {
     process.exit(1)
   }
   const name = toPackageName(basename(target))
+  if (askName) await react(mo, reactions.name(toTitle(name)))
 
   const template =
     args.template ??
@@ -90,6 +93,7 @@ async function main() {
     p.cancel(`Unknown template '${template}'`)
     process.exit(1)
   }
+  if (!args.template && !yes) await react(mo, reactions.template[template])
 
   const app = template !== 'plugin'
   const palette =
@@ -108,6 +112,8 @@ async function main() {
     p.cancel(`Unknown palette '${palette}'`)
     process.exit(1)
   }
+  mo = paletteInfo[palette].seed
+  if (!args.palette && !yes && app) await react(mo, reactions.palette(paletteInfo[palette].label))
 
   const locale =
     args.locale ??
@@ -125,9 +131,11 @@ async function main() {
     p.cancel(`Unknown locale '${locale}'`)
     process.exit(1)
   }
+  if (!args.locale && !yes && app) await react(mo, reactions.locale[locale])
 
   const router =
     template === 'vite' && (args.router ?? (yes ? false : cancelled(await p.confirm({ message: 'Add Vue Router?', initialValue: false }))))
+  if (template === 'vite' && args.router === undefined && !yes) await react(mo, reactions.router(router))
 
   const install = args.install ?? (yes ? false : cancelled(await p.confirm({ message: `Install dependencies with ${pm}?`, initialValue: true })))
 

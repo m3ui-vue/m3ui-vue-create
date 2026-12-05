@@ -25,31 +25,41 @@ export function tint(seed, amount = 0.3) {
 /** A dot in the palette's color, for the palette list */
 export const swatch = (seed) => (truecolor ? paint(tint(seed, 0.2), '●') : '•')
 
-const W = 26 // pixels across (= columns); rows of text are two pixels tall
-const H = 26
-const K = W / 18 // the face was drawn at 18px
+const BIG = 26 // pixels across (= columns); rows of text are two pixels tall
+const SMALL = 12
 
-/** One frame of Mo: `phase` turns the scallops, `blink` closes the eyes, `smile` curves the mouth */
-function frame(color, phase, { blink = false, smile = true } = {}) {
-  const body = hex(tint(color, 0.25))
-  const face = luminance(body) > 0.55 ? mix(body, [0, 0, 0], 0.75) : mix(body, [255, 255, 255], 0.85)
-  const px = (x, y) => {
-    const dx = (x + 0.5 - W / 2) / K
-    const dy = (y + 0.5 - H / 2) / K
+/**
+ * Mo's pixels: `phase` turns the scallops, `blink` closes the eyes, `smile` curves the mouth.
+ * Returns a function (x, y) → 'body' | 'face' | null, for a `size`×`size` grid.
+ */
+export function moPixels(size, phase, { blink = false, smile = true } = {}) {
+  const k = size / 18 // the face is drawn on an 18px grid
+  const small = size < 16 // features a pixel thick would vanish: draw them bolder
+  return (x, y) => {
+    const dx = (x + 0.5 - size / 2) / k
+    const dy = (y + 0.5 - size / 2) / k
     const r = Math.hypot(dx, dy)
     const a = Math.atan2(dy, dx)
     // Cookie9Sided-like outline: a circle with nine soft scallops
-    if (r > 8 + 0.75 * Math.cos(9 * a + phase)) return null
-    const eye = (ex) => Math.abs(dx - ex) < 1.1 && (blink ? Math.abs(dy + 1.5) < 0.6 : dy > -3.2 && dy < -0.2)
-    if (eye(-2.6) || eye(2.6)) return face
+    if (r > 8 + (small ? 0.6 : 0.75) * Math.cos(9 * a + phase)) return null
+    const ew = small ? 1.6 : 1.1
+    const eye = (ex) => Math.abs(dx - ex) < ew && (blink ? Math.abs(dy + 1.2) < (small ? 0.9 : 0.6) : dy > -3.4 && dy < -0.2)
+    if (eye(-2.8) || eye(2.8)) return 'face'
     const curve = 1.4 - 0.12 * dx * dx
-    if (smile && Math.abs(dx) < 2.8 && dy > curve + 1.2 && dy < curve + 2.3) return face
-    return body
+    if (smile && Math.abs(dx) < 3 && dy > curve + 1.2 && dy < curve + (small ? 3.2 : 2.3)) return 'face'
+    return 'body'
   }
+}
+
+function frame(color, phase, opts = {}, size = BIG) {
+  const body = hex(tint(color, 0.25))
+  const face = luminance(body) > 0.55 ? mix(body, [0, 0, 0], 0.75) : mix(body, [255, 255, 255], 0.85)
+  const at = moPixels(size, phase, opts)
+  const px = (x, y) => ({ body, face })[at(x, y)] ?? null
   const lines = []
-  for (let y = 0; y < H; y += 2) {
+  for (let y = 0; y < size; y += 2) {
     let line = ''
-    for (let x = 0; x < W; x++) {
+    for (let x = 0; x < size; x++) {
       const top = px(x, y)
       const bottom = px(x, y + 1)
       if (!top && !bottom) line += ' '
@@ -60,6 +70,37 @@ function frame(color, phase, { blink = false, smile = true } = {}) {
     lines.push(line)
   }
   return lines
+}
+
+/**
+ * A small Mo between two questions, in the clack guide line, reacting to the answer: a short spin while the
+ * line types out, then a blink. Prints nothing without a fancy terminal.
+ */
+export async function react(color, message) {
+  if (!fancy) return
+  const rows = SMALL / 2
+  const bar = dim('│')
+  const render = (phase, typed, opts) =>
+    frame(color, phase, opts, SMALL)
+      .map((l, i) => `${bar}  ${l}${i === 2 ? `  ${typed}` : ''}`)
+      .join('\n')
+  process.once('exit', showCursor)
+  out.write('\x1b[?25l')
+  const draw = (s, first) => out.write((first ? '' : `\x1b[${rows - 1}A\r`) + s.split('\n').map((l) => l + '\x1b[K').join('\n'))
+  const chars = [...message]
+  const steps = Math.max(chars.length, 16)
+  let phase = 0
+  for (let i = 0; i <= steps; i++) {
+    phase += 0.35 * (1 - i / steps) + 0.02
+    draw(render(phase, chars.slice(0, Math.round((i / steps) * chars.length)).join('')), i === 0)
+    await sleep(22)
+  }
+  for (const blink of [true, false]) {
+    await sleep(blink ? 450 : 220)
+    draw(render(phase, message, { blink }), false)
+  }
+  out.write('\n')
+  showCursor()
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -74,7 +115,7 @@ export async function say(color, title, message) {
     console.log(`\n${title}\n${message}\n`)
     return
   }
-  const rows = H / 2
+  const rows = BIG / 2
   const textRow = Math.floor(rows / 2) - 1
   const render = (phase, typed, opts) => {
     const shape = frame(color, phase, opts)
@@ -100,7 +141,7 @@ export async function say(color, title, message) {
     await sleep(28)
   }
   for (const blink of [true, false]) {
-    await sleep(blink ? 260 : 110)
+    await sleep(blink ? 450 : 220)
     draw(render(phase, message, { blink }), false)
   }
   out.write('\n\n')
@@ -127,4 +168,32 @@ export const farewell = {
   zh: '准备好了，开始创作吧！',
   ko: '준비 완료. 마음껏 만들어 보세요!',
   ar: 'كل شيء جاهز. اجعله لك!',
+}
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)]
+
+/** What Mo says after each answer */
+export const reactions = {
+  name: (title) => pick([`${title}. Love the name.`, `${title}? Sounds like a hit.`, `Hello, ${title}.`]),
+  template: {
+    vite: 'Vite it is: instant starts, instant reloads.',
+    nuxt: 'Nuxt! Themed right from the first paint.',
+    electron: 'A desktop app! I\'ll bring the title bar.',
+    tauri: 'Tauri: tiny apps with Rust underneath. Fancy.',
+    plugin: 'A plugin! Others get to build with it too.',
+  },
+  palette: (label) => pick([`${label} suits me.`, `Ooh, ${label}. Good taste.`, `${label}! I feel brand new.`]),
+  locale: {
+    en: 'English it is.',
+    es: '¡Hola! Todo en español.',
+    pt: 'Olá! Tudo em português.',
+    fr: 'Bonjour ! Tout en français.',
+    de: 'Hallo! Alles auf Deutsch.',
+    pl: 'Cześć! Wszystko po polsku.',
+    ja: 'こんにちは！日本語でいきましょう。',
+    zh: '你好！一切都用中文。',
+    ko: '안녕하세요! 모두 한국어로.',
+    ar: 'مرحبًا! ومن اليمين إلى اليسار.',
+  },
+  router: (yes) => (yes ? 'Two pages and a navigation bar, coming up.' : 'One page to start. Routes can come later.'),
 }
