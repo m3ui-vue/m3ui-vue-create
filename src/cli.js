@@ -57,10 +57,10 @@ const cancelled = (v) => {
 async function main() {
   const detected = detectPm()
   const yes = !!args.yes
-  await say(paletteInfo.purple.seed, 'Hi, I\'m Mo from m3ui-vue', greeting())
+  await say(paletteInfo.purple.seed, 'Hi, I\'m Bambo from m3ui-vue', greeting())
   p.intro(`${bold('m3ui-vue')} ${dim('· Material 3 for Vue')}`)
 
-  let mo = paletteInfo.purple.seed // Mo's color: the palette once picked
+  let bambo = paletteInfo.purple.seed // Bambo's color: the palette once picked
   let dir = positionals[0]
   const askName = !dir && !yes
   if (!dir) {
@@ -81,7 +81,7 @@ async function main() {
     process.exit(1)
   }
   const name = toPackageName(basename(target))
-  if (askName) await react(mo, reactions.name(toTitle(name)))
+  if (askName) await react(bambo, reactions.name(toTitle(name)))
 
   const template =
     args.template ??
@@ -97,7 +97,7 @@ async function main() {
     p.cancel(`Unknown template '${template}'`)
     process.exit(1)
   }
-  if (!args.template && !yes) await react(mo, reactions.template[template])
+  if (!args.template && !yes) await react(bambo, reactions.template[template])
 
   const app = template !== 'plugin'
   const palette =
@@ -116,8 +116,8 @@ async function main() {
     p.cancel(`Unknown palette '${palette}'`)
     process.exit(1)
   }
-  mo = paletteInfo[palette].seed
-  if (!args.palette && !yes && app) await react(mo, reactions.palette(paletteInfo[palette].label))
+  bambo = paletteInfo[palette].seed
+  if (!args.palette && !yes && app) await react(bambo, reactions.palette(paletteInfo[palette].label))
 
   const locale =
     args.locale ??
@@ -135,11 +135,11 @@ async function main() {
     p.cancel(`Unknown locale '${locale}'`)
     process.exit(1)
   }
-  if (!args.locale && !yes && app) await react(mo, reactions.locale[locale])
+  if (!args.locale && !yes && app) await react(bambo, reactions.locale[locale])
 
   const router =
     template === 'vite' && (args.router ?? (yes ? false : cancelled(await p.confirm({ message: 'Add Vue Router?', initialValue: false }))))
-  if (template === 'vite' && args.router === undefined && !yes) await react(mo, reactions.router(router))
+  if (template === 'vite' && args.router === undefined && !yes) await react(bambo, reactions.router(router))
 
   const pm =
     args.pm ??
@@ -156,7 +156,7 @@ async function main() {
     p.cancel(`Unknown package manager '${pm}' (${PMS.join(', ')})`)
     process.exit(1)
   }
-  if (!args.pm && !yes) await react(mo, reactions.pm[pm])
+  if (!args.pm && !yes) await react(bambo, reactions.pm[pm])
 
   const install = args.install ?? (yes ? false : cancelled(await p.confirm({ message: `Install dependencies with ${pm}?`, initialValue: true })))
 

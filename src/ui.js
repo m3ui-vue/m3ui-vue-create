@@ -1,4 +1,4 @@
-// The terminal look: "Mo", a little M3 expressive shape (a scalloped cookie) that spins while it talks,
+// The terminal look: "Bambo", a little M3 expressive shape (a scalloped cookie) that spins while it talks,
 // drawn with half blocks in true color. Falls back to plain text without a TTY, in CI, or with NO_COLOR.
 
 const out = process.stdout
@@ -29,7 +29,7 @@ const BIG = 26 // pixels across (= columns); rows of text are two pixels tall
 const SMALL = 12
 
 /**
- * Mo's pixels: `phase` turns the scallops, `open` how open the eyes are (1 open, 0 shut), `smile` curves the mouth.
+ * Bambo's pixels: `phase` turns the scallops, `open` how open the eyes are (1 open, 0 shut), `smile` curves the mouth.
  * Returns a function (x, y) → 'body' | 'face' | null, for a `size`×`size` grid.
  */
 export function moPixels(size, phase, { open = 1, smile = true } = {}) {
@@ -76,7 +76,7 @@ function frame(color, phase, opts = {}, size = BIG) {
 }
 
 /**
- * A small Mo between two questions, in the clack guide line, reacting to the answer: a short spin while the
+ * A small Bambo between two questions, in the clack guide line, reacting to the answer: a short spin while the
  * line types out, then a blink. Prints nothing without a fancy terminal.
  */
 export async function react(color, message) {
@@ -105,7 +105,7 @@ export async function react(color, message) {
 
 /**
  * A whole blink, sprite style: a pause, then the lid steps down in a few held frames until the eye is gone,
- * stays shut a moment, and steps back up (stepped on purpose: Mo is pixel art)
+ * stays shut a moment, and steps back up (stepped on purpose: Bambo is pixel art)
  */
 async function blinkOnce(draw) {
   await sleep(380)
@@ -124,7 +124,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const showCursor = () => out.write('\x1b[?25h')
 
 /**
- * Mo says `title` (bold) and `message`, typed out while the shape spins, then settles with a blink.
+ * Bambo says `title` (bold) and `message`, typed out while the shape spins, then settles with a blink.
  * Without a fancy terminal it just prints the two lines.
  */
 export async function say(color, title, message) {
@@ -170,7 +170,7 @@ const greetings = [
 ]
 export const greeting = () => greetings[Math.floor(Math.random() * greetings.length)]
 
-/** Mo's goodbye in the language picked for the app */
+/** Bambo's goodbye in the language picked for the app */
 export const farewell = {
   en: 'All set. Go make it yours!',
   es: '¡Listo! A hacerlo tuyo.',
@@ -186,7 +186,7 @@ export const farewell = {
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
-/** What Mo says after each answer */
+/** What Bambo says after each answer */
 export const reactions = {
   name: (title) => pick([`${title}. Love the name.`, `${title}? Sounds like a hit.`, `Hello, ${title}.`]),
   template: {
