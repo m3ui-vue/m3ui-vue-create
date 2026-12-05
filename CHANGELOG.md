@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-05
 
 ### Added
 - `pnpm create @m3ui-vue` (also `npm create @m3ui-vue@latest`, `yarn create @m3ui-vue`, `bun create @m3ui-vue`): asks for a name, a template, a palette, the language of the built-in text and, for Vue + Vite, Vue Router; installs the dependencies if wanted. Every choice also takes a flag (`--template`, `--palette`, `--locale`, `--router`, `--install`, `--yes`)
