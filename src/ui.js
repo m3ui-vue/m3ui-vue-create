@@ -209,5 +209,11 @@ export const reactions = {
     ko: '안녕하세요! 모두 한국어로.',
     ar: 'مرحبًا! ومن اليمين إلى اليسار.',
   },
+  pm: {
+    pnpm: 'pnpm: quick, and easy on the disk.',
+    npm: 'npm: the classic. Never lets you down.',
+    yarn: 'yarn it is. Knit away.',
+    bun: 'bun! Speedy and warm from the oven.',
+  },
   router: (yes) => (yes ? 'Two pages and a navigation bar, coming up.' : 'One page to start. Routes can come later.'),
 }

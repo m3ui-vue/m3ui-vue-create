@@ -7,7 +7,7 @@ pnpm create @m3ui-vue
 # or: npm create @m3ui-vue@latest · yarn create @m3ui-vue · bun create @m3ui-vue
 ```
 
-It asks for a name, a template, a palette, the language of the built-in text and (for Vue + Vite) Vue Router, then installs the dependencies if you want.
+It asks for a name, a template, a palette, the language of the built-in text, (for Vue + Vite) Vue Router and the package manager (pnpm, npm, yarn or bun; the one you ran it with comes picked), then installs the dependencies if you want.
 
 | Template | What you get |
 |---|---|
@@ -22,7 +22,7 @@ Every app starts on a welcome page that shows the theme at work: palettes, any c
 ## Without questions
 
 ```sh
-pnpm create @m3ui-vue my-app --template vite --palette teal --locale es --router --install
+pnpm create @m3ui-vue my-app --template vite --palette teal --locale es --router --pm pnpm --install
 pnpm create @m3ui-vue my-app -y          # defaults: vite, purple, English
 ```
 

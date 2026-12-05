@@ -16,6 +16,7 @@ const { values: args, positionals } = parseArgs({
     locale: { type: 'string' },
     router: { type: 'boolean' },
     install: { type: 'boolean' },
+    pm: { type: 'string' },
     yes: { type: 'boolean', short: 'y' },
     help: { type: 'boolean', short: 'h' },
   },
@@ -30,10 +31,13 @@ Usage: pnpm create @m3ui-vue [dir] [options]   (npm create @m3ui-vue@latest, yar
       --palette   ${palettes.slice(0, 8).join(', ')}… (40 in all)
       --locale    ${Object.keys(locales).join(', ')}
       --router    add Vue Router (vite template)
+      --pm        pnpm | npm | yarn | bun (default: the one running this)
       --install   install dependencies afterwards
   -y, --yes       take the defaults for anything not given`)
   process.exit(0)
 }
+
+const PMS = ['pnpm', 'npm', 'yarn', 'bun']
 
 /** The package manager this was run with (npm_config_user_agent: "pnpm/10.0.0 npm/? node/…") */
 function detectPm() {
@@ -51,7 +55,7 @@ const cancelled = (v) => {
 }
 
 async function main() {
-  const pm = detectPm()
+  const detected = detectPm()
   const yes = !!args.yes
   await say(paletteInfo.purple.seed, 'Hi, I\'m Mo from m3ui-vue', greeting())
   p.intro(`${bold('m3ui-vue')} ${dim('· Material 3 for Vue')}`)
@@ -136,6 +140,23 @@ async function main() {
   const router =
     template === 'vite' && (args.router ?? (yes ? false : cancelled(await p.confirm({ message: 'Add Vue Router?', initialValue: false }))))
   if (template === 'vite' && args.router === undefined && !yes) await react(mo, reactions.router(router))
+
+  const pm =
+    args.pm ??
+    (yes
+      ? detected
+      : cancelled(
+          await p.select({
+            message: 'Package manager',
+            initialValue: detected,
+            options: PMS.map((value) => ({ value, label: value, hint: value === detected ? 'running this' : undefined })),
+          }),
+        ))
+  if (!PMS.includes(pm)) {
+    p.cancel(`Unknown package manager '${pm}' (${PMS.join(', ')})`)
+    process.exit(1)
+  }
+  if (!args.pm && !yes) await react(mo, reactions.pm[pm])
 
   const install = args.install ?? (yes ? false : cancelled(await p.confirm({ message: `Install dependencies with ${pm}?`, initialValue: true })))
 
