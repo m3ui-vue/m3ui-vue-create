@@ -5,6 +5,15 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.2.0] - 2026-12-06
+
+### Added
+- `capacitor` template: an Android and iOS app on Capacitor 9 with `@m3ui-vue/capacitor` (Android's back button closing the surface on top, system bars following the theme, native haptics), `MSplash` taking over from the native splash, `viewport-fit=cover`, and `android`/`ios` scripts that build, sync and open the native project
+
+### Changed
+- The Electron and Tauri templates start with the new bootsplash: a Material launch window with a loading bar, in the app's theme from the second launch on, that shows the app's window once it's ready
+- Templates on m3ui-vue 1.17.1, `@m3ui-vue/electron` 0.4.0, `@m3ui-vue/tauri` and `tauri-plugin-m3ui` 0.2.0
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
