@@ -1,0 +1,10 @@
+{
+  "appId": "__APP_IDENTIFIER__",
+  "appName": "__APP_TITLE__",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}

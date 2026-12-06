@@ -12,6 +12,7 @@ export const templates = {
   nuxt: { label: 'Nuxt', hint: 'server rendering, through @m3ui-vue/nuxt', welcome: 'app/components/Welcome.vue' },
   electron: { label: 'Electron', hint: 'desktop app with an M3 title bar (@m3ui-vue/electron)', welcome: 'src/renderer/components/Welcome.vue' },
   tauri: { label: 'Tauri', hint: 'small desktop app on Rust (@m3ui-vue/tauri)', welcome: 'src/components/Welcome.vue' },
+  capacitor: { label: 'Capacitor', hint: 'Android and iOS app (@m3ui-vue/capacitor)', welcome: 'src/components/Welcome.vue' },
   plugin: { label: 'Plugin', hint: 'a package of your own m3ui-vue components', welcome: null },
 }
 

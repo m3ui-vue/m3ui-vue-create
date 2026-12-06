@@ -210,6 +210,7 @@ export const reactions = {
         nuxt: ['Nuxt! Themed right from the first paint.', 'Nuxt: server rendered, and no flash of the wrong theme.', 'Nuxt it is. I brought auto-imports.'],
         electron: ["A desktop app! I'll bring the title bar.", 'Electron: windows, menus, the works.', 'Desktop! Menus and title bar in Material 3.'],
         tauri: ['Tauri: tiny apps with Rust underneath. Fancy.', 'Tauri! Small download, native window.', 'Rust and Vue together. Bold choice.'],
+        capacitor: ['A phone app! The back button is on me.', 'Capacitor: Android and iOS from one codebase.', 'Mobile! Splash, haptics and system bars, sorted.'],
         plugin: ['A plugin! Others get to build with it too.', 'A plugin: the theme, palettes and languages come for free.', 'Making something to share? Love it.'],
       }[t],
     ),

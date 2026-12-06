@@ -71,6 +71,28 @@ describe('options', () => {
     expect(existsSync(join(dir, 'pnpm-workspace.yaml'))).toBe(false)
   })
 
+  it('makes a Capacitor app: native splash handed to MSplash, app id from the name', () => {
+    const dir = join(root, 'cap')
+    scaffold({ dir, name: 'my-app', template: 'capacitor', pm: 'pnpm' })
+    const pkg = JSON.parse(read(dir, 'package.json'))
+    expect(pkg.dependencies['@m3ui-vue/capacitor']).toMatch(/^\^/)
+    expect(pkg.devDependencies['@capacitor/cli']).toBeTruthy()
+    expect(JSON.parse(read(dir, 'capacitor.config.json'))).toMatchObject({ appId: 'com.example.myapp', appName: 'My App', webDir: 'dist' })
+    expect(read(dir, 'src/App.vue')).toContain('@shown="hideNativeSplash"')
+    expect(read(dir, 'index.html')).toContain('viewport-fit=cover')
+    expect(read(dir, 'README.md')).toContain('pnpm android')
+  })
+
+  it('opens the bootsplash in the desktop templates', () => {
+    const e = join(root, 'boot-e')
+    scaffold({ dir: e, name: 'b', template: 'electron' })
+    expect(read(e, 'src/main/index.ts')).toContain('await splash.handoff(createWindow())')
+    const t = join(root, 'boot-t')
+    scaffold({ dir: t, name: 'b', template: 'tauri' })
+    expect(read(t, 'src-tauri/src/main.rs')).toContain('tauri_plugin_m3ui::Splash::new()')
+    expect(read(t, 'src-tauri/tauri.conf.json')).toContain('"visible": false')
+  })
+
   it("won't write into a folder that isn't empty", () => {
     expect(() => scaffold({ dir: join(root, 'vite'), name: 'x', template: 'vite' })).toThrow(/isn't empty/)
   })

@@ -15,6 +15,7 @@ It asks for a name, a template, a palette, the language of the built-in text, (f
 | `nuxt` | Nuxt with [`@m3ui-vue/nuxt`](https://m3ui.dev/getting-started/nuxt): server rendering, auto-imports, the user's theme from the first paint |
 | `electron` | Electron + electron-vite with [`@m3ui-vue/electron`](https://m3ui.dev/integrations/electron): M3 title bar, window controls, menus |
 | `tauri` | Tauri 2 with [`@m3ui-vue/tauri`](https://m3ui.dev/integrations/tauri) (needs [Rust](https://tauri.app/start/prerequisites/)) |
+| `capacitor` | An Android and iOS app on Capacitor 9 with [`@m3ui-vue/capacitor`](https://m3ui.dev/integrations/capacitor): the back button, system bars, haptics, and MSplash taking over from the native splash |
 | `plugin` | A package of your own components made with the [plugin kit](https://m3ui.dev/getting-started/plugins), with a playground |
 
 Every app starts on a welcome page that shows the theme at work: palettes, any color as a seed, light and dark.

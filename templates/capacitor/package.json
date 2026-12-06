@@ -1,0 +1,36 @@
+{
+  "name": "__APP_NAME__",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "android": "vue-tsc --noEmit && vite build && cap sync android && cap open android",
+    "ios": "vue-tsc --noEmit && vite build && cap sync ios && cap open ios",
+    "sync": "vite build && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "__V_CAPACITOR__",
+    "@capacitor/app": "__V_CAPACITOR_PLUGINS__",
+    "@capacitor/core": "__V_CAPACITOR__",
+    "@capacitor/haptics": "__V_CAPACITOR_PLUGINS__",
+    "@capacitor/ios": "__V_CAPACITOR__",
+    "@capacitor/splash-screen": "__V_CAPACITOR_PLUGINS__",
+    "@fontsource/roboto": "__V_FONTSOURCE__",
+    "@m3ui-vue/capacitor": "__V_CAPACITOR_PKG__",
+    "@m3ui-vue/m3ui-vue": "__V_LIB__",
+    "material-symbols": "__V_SYMBOLS__",
+    "vue": "__V_VUE__"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "__V_CAPACITOR__",
+    "@tailwindcss/vite": "__V_TAILWIND__",
+    "@vitejs/plugin-vue": "__V_PLUGIN_VUE__",
+    "tailwindcss": "__V_TAILWIND__",
+    "typescript": "__V_TS__",
+    "vite": "__V_VITE__",
+    "vue-tsc": "__V_VUE_TSC__"
+  }
+}

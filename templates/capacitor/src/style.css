@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+/* Fonts served from the app itself: Roboto and the Material Symbols icons */
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
+@import 'material-symbols/outlined.css';
+/* m3ui-vue: design tokens, the 40 palettes, then the components' own styles */
+@import '@m3ui-vue/m3ui-vue/theme';
+@import '@m3ui-vue/m3ui-vue/palettes';
+@import '@m3ui-vue/m3ui-vue/styles';
+/* No tap highlight, overscroll glow or long-press callout in the native app */
+@import '@m3ui-vue/capacitor/styles';
+
+html,
+body,
+#app {
+  height: 100%;
+}

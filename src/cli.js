@@ -1,4 +1,4 @@
-// pnpm create @m3ui-vue [dir] [--template vite|nuxt|electron|tauri|plugin] [--palette <id>] [--locale <id>]
+// pnpm create @m3ui-vue [dir] [--template vite|nuxt|electron|tauri|capacitor|plugin] [--palette <id>] [--locale <id>]
 //   [--router] [--install] [--yes]
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
@@ -175,6 +175,7 @@ async function main() {
   const run = pm === 'npm' ? 'npm run' : pm
   const steps = [`cd ${relative(process.cwd(), target) || '.'}`, ...(install ? [] : [`${pm} install`]), `${run} dev`]
   if (template === 'tauri') steps.unshift('# Tauri needs Rust: https://tauri.app/start/prerequisites/')
+  if (template === 'capacitor') steps.push(`# On a phone: npx cap add android, then ${run} android`)
   const accent = tint(paletteInfo[palette].seed, 0.3)
   p.note(steps.map((l) => (l.startsWith('#') ? dim(l) : paint(accent, l))).join('\n'), 'Next')
   p.outro(template === 'plugin' ? `Plugin guide: ${paint(accent, 'https://m3ui.dev/getting-started/plugins')}` : `Docs: ${paint(accent, 'https://m3ui.dev')}`)
