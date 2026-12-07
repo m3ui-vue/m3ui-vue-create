@@ -6,13 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview"__EXTRA_SCRIPTS__
   },
   "dependencies": {
     "@fontsource/roboto": "__V_FONTSOURCE__",
     "@m3ui-vue/m3ui-vue": "__V_LIB__",
     "material-symbols": "__V_SYMBOLS__",
-    "vue": "__V_VUE__"__ROUTER_DEP__
+    "vue": "__V_VUE__"__EXTRA_DEPS__
   },
   "devDependencies": {
     "@tailwindcss/vite": "__V_TAILWIND__",
@@ -20,6 +20,6 @@
     "tailwindcss": "__V_TAILWIND__",
     "typescript": "__V_TS__",
     "vite": "__V_VITE__",
-    "vue-tsc": "__V_VUE_TSC__"
+    "vue-tsc": "__V_VUE_TSC__"__EXTRA_DEV_DEPS__
   }
 }

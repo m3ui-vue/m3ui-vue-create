@@ -101,6 +101,22 @@ function runPrefix(pm) {
   return pm === 'npm' ? 'run ' : ''
 }
 
+/** Extra package.json entries, each on its own line after the template's last one */
+function deps(list) {
+  return Object.entries(list)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, v]) => `,\n    "${name}": "${v}"`)
+    .join('')
+}
+
+/** The extras the vite template can add: `--<id>` on the command line */
+export const extras = {
+  router: { label: 'Vue Router', hint: 'pages, with a navigation bar' },
+  pinia: { label: 'Pinia', hint: 'shared state, with an example store' },
+  vueuse: { label: 'VueUse', hint: 'a big box of composables' },
+  vitest: { label: 'Vitest', hint: 'unit tests, with a first one' },
+}
+
 function placeholders(o) {
   const loc = locales[o.locale] ?? locales.en
   const opts = []
@@ -122,7 +138,20 @@ function placeholders(o) {
     __LOCALE_IMPORT__: loc.exportName ? `import { ${loc.exportName} } from '@m3ui-vue/m3ui-vue/locales'\n` : '',
     __M3UI_OPTIONS__: opts.length ? `{ ${opts.join(', ')} }` : '',
     __NUXT_M3UI__: `{ ${nuxt.join(', ')} }`.replace('{  }', '{}'),
-    __ROUTER_DEP__: o.router ? `,\n    "vue-router": "${versions.__V_ROUTER__}"` : '',
+    __EXTRA_DEPS__: deps({
+      ...(o.router ? { 'vue-router': versions.__V_ROUTER__ } : {}),
+      ...(o.pinia ? { pinia: versions.__V_PINIA__ } : {}),
+      ...(o.vueuse ? { '@vueuse/core': versions.__V_VUEUSE__ } : {}),
+    }),
+    __EXTRA_DEV_DEPS__: deps(
+      o.vitest ? { '@vue/test-utils': versions.__V_TEST_UTILS__, 'happy-dom': versions.__V_HAPPY_DOM__, vitest: versions.__V_VITEST__ } : {},
+    ),
+    __EXTRA_SCRIPTS__: o.vitest ? ',\n    "test": "vitest"' : '',
+    __PINIA_IMPORT__: o.pinia ? "import { createPinia } from 'pinia'\n" : '',
+    __PINIA_USE__: o.pinia ? '\n  .use(createPinia())' : '',
+    __VITEST_REF__: o.vitest ? '/// <reference types="vitest/config" />\n' : '',
+    __TEST_COMPONENT__: o.router ? 'views/HomeView' : 'App',
+    __VITEST_CONFIG__: o.vitest ? "\n  test: { environment: 'happy-dom' }," : '',
     __PM__: o.pm,
     __RUN__: runPrefix(o.pm),
     __PM_RUN__: o.pm === 'npm' ? 'npm run' : o.pm === 'bun' ? 'bun run' : o.pm,
@@ -141,19 +170,23 @@ function walk(dir) {
 /**
  * Writes the project.
  * @param {{ dir: string, name: string, title?: string, template: keyof typeof templates, palette?: string,
- *   locale?: string, router?: boolean, pm?: 'pnpm' | 'npm' | 'yarn' | 'bun' }} options
+ *   locale?: string, router?: boolean, pinia?: boolean, vueuse?: boolean, vitest?: boolean,
+ *   pm?: 'pnpm' | 'npm' | 'yarn' | 'bun' }} options
  * @returns {string[]} the files written, relative to `dir`
  */
 export function scaffold(options) {
-  const o = { title: toTitle(options.name), palette: 'purple', locale: 'en', router: false, pm: 'npm', ...options }
+  const o = { title: toTitle(options.name), palette: 'purple', locale: 'en', pm: 'npm', ...options }
   const t = templates[o.template]
   if (!t) throw new Error(`Unknown template '${o.template}' (${Object.keys(templates).join(', ')})`)
-  if (o.template !== 'vite') o.router = false
+  for (const k of Object.keys(extras)) o[k] = o.template === 'vite' && !!o[k]
   if (existsSync(o.dir) && readdirSync(o.dir).length) throw new Error(`${o.dir} isn't empty`)
   mkdirSync(o.dir, { recursive: true })
 
   cpSync(join(TEMPLATES_DIR, o.template), o.dir, { recursive: true })
-  if (o.router) cpSync(join(TEMPLATES_DIR, 'vite-router'), o.dir, { recursive: true })
+  for (const k of Object.keys(extras)) {
+    const extra = join(TEMPLATES_DIR, `vite-${k}`)
+    if (o[k] && existsSync(extra)) cpSync(extra, o.dir, { recursive: true })
+  }
   if (t.welcome) {
     mkdirSync(join(o.dir, t.welcome, '..'), { recursive: true })
     cpSync(join(TEMPLATES_DIR, 'shared/Welcome.vue'), join(o.dir, t.welcome))

@@ -1,20 +1,24 @@
 // pnpm create @m3ui-vue [dir] [--template vite|nuxt|electron|tauri|capacitor|plugin] [--palette <id>] [--locale <id>]
-//   [--router] [--install] [--yes]
+//   [--router] [--pinia] [--vueuse] [--vitest] [--install] [--yes]
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
 import { basename, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import * as p from '@clack/prompts'
-import { locales, paletteInfo, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
+import { extras, locales, paletteInfo, palettes, scaffold, templates, toPackageName, toTitle } from './scaffold.js'
 import { bold, dim, goodbye, greeting, localeReaction, paint, react, reactions, say, swatch, tint } from './ui.js'
 
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
+  allowNegative: true, // --no-router and the like (Node 22.4+)
   options: {
     template: { type: 'string', short: 't' },
     palette: { type: 'string' },
     locale: { type: 'string' },
     router: { type: 'boolean' },
+    pinia: { type: 'boolean' },
+    vueuse: { type: 'boolean' },
+    vitest: { type: 'boolean' },
     install: { type: 'boolean' },
     pm: { type: 'string' },
     yes: { type: 'boolean', short: 'y' },
@@ -31,6 +35,9 @@ Usage: pnpm create @m3ui-vue [dir] [options]   (npm create @m3ui-vue@latest, yar
       --palette   ${palettes.slice(0, 8).join(', ')}… (40 in all)
       --locale    ${Object.keys(locales).join(', ')}
       --router    add Vue Router (vite template)
+      --pinia     add Pinia (vite template)
+      --vueuse    add VueUse (vite template)
+      --vitest    add Vitest (vite template)
       --pm        pnpm | npm | yarn | bun (default: the one running this)
       --install   install dependencies afterwards
   -y, --yes       take the defaults for anything not given`)
@@ -136,9 +143,23 @@ async function main() {
   }
   if (!args.locale && !yes && app) await react(bambo, localeReaction(locale))
 
-  const router =
-    template === 'vite' && (args.router ?? (yes ? false : cancelled(await p.confirm({ message: 'Add Vue Router?', initialValue: false }))))
-  if (template === 'vite' && args.router === undefined && !yes) await react(bambo, reactions.router(router))
+  // The vite template's extras: the ones given as flags are taken as they are, the rest asked together
+  const picked = {}
+  if (template === 'vite') {
+    const ask = Object.keys(extras).filter((k) => args[k] === undefined)
+    const chosen =
+      yes || !ask.length
+        ? []
+        : cancelled(
+            await p.multiselect({
+              message: `Add anything? ${dim('(space to pick, enter to go on)')}`,
+              required: false,
+              options: ask.map((value) => ({ value, label: extras[value].label, hint: extras[value].hint })),
+            }),
+          )
+    for (const k of Object.keys(extras)) picked[k] = args[k] ?? chosen.includes(k)
+    if (ask.length && !yes) await react(bambo, reactions.extras(chosen))
+  }
 
   const pm =
     args.pm ??
@@ -161,7 +182,7 @@ async function main() {
 
   const s = p.spinner()
   s.start('Creating the project')
-  scaffold({ dir: target, name, title: toTitle(name), template, palette, locale, router, pm })
+  scaffold({ dir: target, name, title: toTitle(name), template, palette, locale, ...picked, pm })
   s.stop(`Created ${relative(process.cwd(), target) || '.'}`)
 
   if (install) {
@@ -173,6 +194,7 @@ async function main() {
 
   const run = pm === 'npm' ? 'npm run' : pm
   const steps = [`cd ${relative(process.cwd(), target) || '.'}`, ...(install ? [] : [`${pm} install`]), `${run} dev`]
+  if (picked.vitest) steps.push(`${run} test`)
   if (template === 'tauri') steps.unshift('# Tauri needs Rust: https://tauri.app/start/prerequisites/')
   if (template === 'capacitor') steps.push(`# On a phone: npx cap add android, then ${run} android`)
   const accent = tint(paletteInfo[palette].seed, 0.3)

@@ -57,6 +57,30 @@ describe('options', () => {
     expect(read(dir, 'src/main.ts')).toContain('createM3UI()')
   })
 
+  it('adds Pinia, VueUse and Vitest to the vite template, with the router or without', () => {
+    for (const router of [false, true]) {
+      const dir = join(root, `extras-${router}`)
+      const files = scaffold({ dir, name: 'x', template: 'vite', router, pinia: true, vueuse: true, vitest: true, pm: 'pnpm' })
+      const pkg = JSON.parse(read(dir, 'package.json'))
+      expect(Object.keys(pkg.dependencies)).toEqual(expect.arrayContaining(['pinia', '@vueuse/core', ...(router ? ['vue-router'] : [])]))
+      expect(Object.keys(pkg.devDependencies)).toEqual(expect.arrayContaining(['vitest', '@vue/test-utils', 'happy-dom']))
+      expect(pkg.scripts.test).toBe('vitest')
+      expect(read(dir, 'src/main.ts')).toContain(".use(createPinia())")
+      expect(read(dir, 'vite.config.ts')).toContain("environment: 'happy-dom'")
+      expect(read(dir, 'src/__tests__/app.test.ts')).toContain(router ? "'../views/HomeView.vue'" : "'../App.vue'")
+      expect(files).toContain('src/stores/counter.ts')
+      for (const f of files) if (!/\.(png|ico|icns)$/.test(f)) expect(read(dir, f), f).not.toMatch(/__[A-Z][A-Z_]+__/)
+    }
+    // None of them on other templates, nor when not asked
+    const plain = join(root, 'extras-none')
+    scaffold({ dir: plain, name: 'y', template: 'vite' })
+    expect(read(plain, 'src/main.ts')).not.toContain('pinia')
+    expect(existsSync(join(plain, 'src/__tests__'))).toBe(false)
+    const nuxt = join(root, 'extras-nuxt')
+    scaffold({ dir: nuxt, name: 'z', template: 'nuxt', pinia: true })
+    expect(JSON.parse(read(nuxt, 'package.json')).dependencies.pinia).toBeUndefined()
+  })
+
   it('reads right to left with Arabic', () => {
     const dir = join(root, 'ar')
     scaffold({ dir, name: 'ar', template: 'vite', locale: 'ar' })
