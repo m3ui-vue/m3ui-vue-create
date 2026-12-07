@@ -18,7 +18,7 @@ It asks for a name, a template, a palette, the language of the built-in text, (f
 | `capacitor` | An Android and iOS app on Capacitor 9 with [`@m3ui-vue/capacitor`](https://m3ui.dev/integrations/capacitor): the back button, system bars, haptics, and MSplash taking over from the native splash |
 | `plugin` | A package of your own components made with the [plugin kit](https://m3ui.dev/getting-started/plugins), with a playground |
 
-Every app starts on a welcome page that shows the theme at work: palettes, any color as a seed, light and dark.
+The web and mobile apps start on a welcome page that shows the theme at work: palettes, any color as a seed, light and dark. The desktop ones (`electron`, `tauri`) start as their package's playground: the bootsplash with a pretend start, an MSplash after it, and the title bar's options to try.
 
 ## Without questions
 

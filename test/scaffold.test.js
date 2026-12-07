@@ -34,9 +34,9 @@ describe.each(Object.keys(templates))('template %s', (template) => {
     expect(JSON.parse(read(dir, 'package.json')).name).toBe(`demo-${template}`)
   })
 
-  if (templates[template].welcome) {
-    it('ships the welcome page and sets palette and locale', () => {
-      expect(existsSync(join(dir, templates[template].welcome))).toBe(true)
+  if (template !== 'plugin') {
+    it('ships its first page and sets palette and locale', () => {
+      if (templates[template].welcome) expect(existsSync(join(dir, templates[template].welcome))).toBe(true)
       if (template === 'nuxt') {
         expect(read(dir, 'nuxt.config.ts')).toContain("m3ui: { palette: 'teal', locale: 'es' }")
       } else {
@@ -91,6 +91,20 @@ describe('options', () => {
     scaffold({ dir: t, name: 'b', template: 'tauri' })
     expect(read(t, 'src-tauri/src/main.rs')).toContain('tauri_plugin_m3ui::Splash::new()')
     expect(read(t, 'src-tauri/tauri.conf.json')).toContain('"visible": false')
+  })
+
+  it('the desktop templates are their playground: title bar options, a longer boot, MSplash after it', () => {
+    for (const [template, app, splash] of [['electron', 'src/renderer/App.vue', 'src/renderer/SplashScreen.vue'], ['tauri', 'src/App.vue', 'src/SplashScreen.vue']]) {
+      const dir = join(root, `pg-${template}`)
+      scaffold({ dir, name: 'Pg App', template })
+      expect(read(dir, app)).toContain('<SplashScreen />')
+      expect(read(dir, app)).toContain('title="Pg App"')
+      expect(read(dir, splash)).toContain('<MSplash v-model="open" title="Pg App"')
+      expect(existsSync(join(dir, app.replace('App.vue', 'icon.png')))).toBe(true)
+      expect(existsSync(join(dir, app.replace('App.vue', 'components/Welcome.vue')))).toBe(false)
+    }
+    expect(read(join(root, 'pg-electron'), 'src/main/index.ts')).toContain("splash.progress(value, status)")
+    expect(read(join(root, 'pg-tauri'), 'src-tauri/src/main.rs')).toContain('splash.progress(Some(value), Some(status))')
   })
 
   it("won't write into a folder that isn't empty", () => {

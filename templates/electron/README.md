@@ -8,6 +8,7 @@ __PM__ __RUN__dev      # opens the app, reloading as you edit
 __PM__ __RUN__build    # type-check and build to out/
 ```
 
-- `src/renderer/App.vue`: start here. `src/renderer/components/Welcome.vue` is the starter page.
-- `src/main/index.ts`: the window (`controls: 'native' | 'custom'`, remembered bounds, external links).
+- `src/renderer/App.vue`: start here. It's `@m3ui-vue/electron`'s playground: the title bar's options, theme and palette, taskbar progress and badges, `useElectronWindow()`.
+- `src/renderer/SplashScreen.vue`: the in-app launch screen (MSplash) after the bootsplash; close it once your first data is in.
+- `src/main/index.ts`: the window (`controls: 'native' | 'custom'`, remembered bounds, external links) and the bootsplash, with a pretend start to replace with your own.
 - To ship installers, add a packager such as electron-builder or Electron Forge.

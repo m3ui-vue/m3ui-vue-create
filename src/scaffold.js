@@ -10,8 +10,9 @@ const TEMPLATES_DIR = fileURLToPath(new URL('../templates', import.meta.url))
 export const templates = {
   vite: { label: 'Vue + Vite', hint: 'a web app; optional Vue Router', welcome: 'src/components/Welcome.vue' },
   nuxt: { label: 'Nuxt', hint: 'server rendering, through @m3ui-vue/nuxt', welcome: 'app/components/Welcome.vue' },
-  electron: { label: 'Electron', hint: 'desktop app with an M3 title bar (@m3ui-vue/electron)', welcome: 'src/renderer/components/Welcome.vue' },
-  tauri: { label: 'Tauri', hint: 'small desktop app on Rust (@m3ui-vue/tauri)', welcome: 'src/components/Welcome.vue' },
+  // The desktop templates are their package's playground (title bar options, bootsplash, MSplash), not the welcome page
+  electron: { label: 'Electron', hint: 'desktop app with an M3 title bar (@m3ui-vue/electron)', welcome: null },
+  tauri: { label: 'Tauri', hint: 'small desktop app on Rust (@m3ui-vue/tauri)', welcome: null },
   capacitor: { label: 'Capacitor', hint: 'Android and iOS app (@m3ui-vue/capacitor)', welcome: 'src/components/Welcome.vue' },
   plugin: { label: 'Plugin', hint: 'a package of your own m3ui-vue components', welcome: null },
 }

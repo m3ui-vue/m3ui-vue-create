@@ -3,11 +3,26 @@ import { app, BrowserWindow } from 'electron'
 import { createSplash, m3WindowOptions, setupM3Window, type M3WindowOptions } from '@m3ui-vue/electron/main'
 
 // The window's chrome: 'native' keeps the system's buttons (colored to match the app, with Windows 11's snap
-// layouts), 'custom' draws M3 buttons. https://m3ui.dev/integrations/electron
+// layouts), 'custom' draws M3 buttons or traffic lights. https://m3ui.dev/integrations/electron
 const m3: M3WindowOptions = {
   controls: 'native',
-  rememberBounds: true, // reopens where it was closed, at that size
+  rememberBounds: true, // reopens where it was closed, at that size (and maximized if it was)
   externalLinks: true, // links to other sites open in the browser
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+// A Material launch window while the app starts, in your theme from the second launch on; it hands over to the app's
+// window once that's ready. Presets, a set duration, the bar from the page: https://m3ui.dev/integrations/electron/bootsplash
+async function start() {
+  const splash = createSplash({ title: '__APP_TITLE__', status: 'Starting…', footer: `v${app.getVersion()}` })
+  // A pretend start, to see the bar move: put your real startup work here (settings, a database, a login check)
+  const steps: [number, string][] = [[0.15, 'Reading settings…'], [0.4, 'Loading your workspace…'], [0.75, 'Syncing projects…'], [1, 'Ready']]
+  for (const [value, status] of steps) {
+    await wait(450)
+    splash.progress(value, status)
+  }
+  await splash.handoff(createWindow())
 }
 
 function createWindow() {
@@ -26,11 +41,8 @@ function createWindow() {
   return win
 }
 
-app.whenReady().then(async () => {
-  // A Material launch window while the app loads, in your theme from the second launch on; it shows the app's window
-  // once that's ready. Presets, a set duration, the bar from the page: https://m3ui.dev/integrations/electron/bootsplash
-  const splash = createSplash({ title: '__APP_TITLE__', footer: `v${app.getVersion()}` })
-  await splash.handoff(createWindow())
+app.whenReady().then(() => {
+  void start()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length > 0) return
     const win = createWindow()

@@ -10,5 +10,7 @@ __PM__ __RUN__dev      # builds the Rust side and opens the app, reloading as yo
 __PM__ __RUN__build    # installers in src-tauri/target/release/bundle
 ```
 
-- `src/App.vue`: start here. `src/components/Welcome.vue` is the starter page.
+- `src/App.vue`: start here. It's `@m3ui-vue/tauri`'s playground: the title bar's options (controls switched live), theme and palette, `useTauriWindow()`.
+- `src/SplashScreen.vue`: the in-app launch screen (MSplash) after the bootsplash; close it once your first data is in.
+- `src-tauri/src/main.rs`: the bootsplash, with a pretend start to replace with your own.
 - `src-tauri/tauri.conf.json`: the window; `src-tauri/capabilities/default.json`: what the page may call.
