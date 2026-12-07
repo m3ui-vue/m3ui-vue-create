@@ -5,9 +5,22 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- Vue + Vite asks for extras together (space to pick): Vue Router, Pinia (with an example store), VueUse and Vitest
+  (with a first test and a `test` script). As flags: `--router`, `--pinia`, `--vueuse`, `--vitest`, and `--no-…` to
+  skip one without being asked (Node 22.4+)
+- Bambo has a lot more to say: a word about what the project's name hints at (a blog, a shop, a game, a chat, recipes,
+  over thirty kinds), the palette's own color, the extras picked, and more greetings, reactions and goodbyes. He now
+  also reacts to a name given on the command line
 
 ### Changed
+
+- The next steps come last, after Bambo's goodbye, instead of scrolling up above it
+- Templates install m3ui-vue ^1.18.0, `@m3ui-vue/electron` ^0.5.0 and `@m3ui-vue/tauri` ^0.3.0 (crate 0.3): eight
+  bootsplash presets
 
 - **The `electron` and `tauri` templates start as their package's playground**: the bootsplash with pretend boot steps
   (replace them with your own), then an in-page MSplash and an app showing the title bar, window controls, palette and
