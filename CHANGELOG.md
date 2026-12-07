@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **The `electron` and `tauri` templates start as their package's playground**: the bootsplash with pretend boot steps
+  (replace them with your own), then an in-page MSplash and an app showing the title bar, window controls, palette and
+  theme. The welcome screen of the other templates isn't added to them
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
