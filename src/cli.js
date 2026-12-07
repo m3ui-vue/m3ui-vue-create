@@ -62,7 +62,6 @@ async function main() {
 
   let bambo = paletteInfo.purple.seed // Bambo's color: the palette once picked
   let dir = positionals[0]
-  const askName = !dir && !yes
   if (!dir) {
     dir = yes
       ? 'm3ui-app'
@@ -81,7 +80,7 @@ async function main() {
     process.exit(1)
   }
   const name = toPackageName(basename(target))
-  if (askName) await react(bambo, reactions.name(toTitle(name)))
+  if (!yes) await react(bambo, reactions.name(toTitle(name), name))
 
   const template =
     args.template ??
@@ -117,7 +116,7 @@ async function main() {
     process.exit(1)
   }
   bambo = paletteInfo[palette].seed
-  if (!args.palette && !yes && app) await react(bambo, reactions.palette(paletteInfo[palette].label))
+  if (!args.palette && !yes && app) await react(bambo, reactions.palette(paletteInfo[palette].label, palette))
 
   const locale =
     args.locale ??
