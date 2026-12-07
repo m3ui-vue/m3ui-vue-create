@@ -177,9 +177,10 @@ async function main() {
   if (template === 'tauri') steps.unshift('# Tauri needs Rust: https://tauri.app/start/prerequisites/')
   if (template === 'capacitor') steps.push(`# On a phone: npx cap add android, then ${run} android`)
   const accent = tint(paletteInfo[palette].seed, 0.3)
+  // Bambo says goodbye first: the steps to run come last, where the terminal leaves the eye (and the prompt)
+  await say(paletteInfo[palette].seed, toTitle(name), goodbye(locale))
   p.note(steps.map((l) => (l.startsWith('#') ? dim(l) : paint(accent, l))).join('\n'), 'Next')
   p.outro(template === 'plugin' ? `Plugin guide: ${paint(accent, 'https://m3ui.dev/getting-started/plugins')}` : `Docs: ${paint(accent, 'https://m3ui.dev')}`)
-  await say(paletteInfo[palette].seed, toTitle(name), goodbye(locale))
 }
 
 main().catch((e) => {
