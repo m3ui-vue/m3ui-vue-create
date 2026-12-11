@@ -5,6 +5,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.4.0] - 2026-12-11
+
+### Changed
+
+- Templates on `@m3ui-vue/m3ui-vue` 2.0, `@m3ui-vue/nuxt` 0.11, `@m3ui-vue/electron` 0.6, `@m3ui-vue/capacitor` 0.3 and
+  `@m3ui-vue/tauri` / `tauri-plugin-m3ui` 0.4
+
 ## [0.3.0] - 2026-12-06
 
 ### Added
